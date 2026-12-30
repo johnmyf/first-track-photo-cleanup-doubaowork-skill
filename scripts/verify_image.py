@@ -5,8 +5,8 @@ Windows / macOS / Linux 通用（Pillow）：
     python  scripts\\verify_image.py result\\a.jpg --dpi 300     # Windows
     python3 scripts/verify_image.py result/*.jpg --dpi 300      # macOS
 
-macOS 想用与 Finder/预览同源的 ImageIO 再复核一遍，可额外运行：
-    swiftc scripts/verify_image.swift -o /tmp/verify_image && /tmp/verify_image result/a.jpg
+校验口径就是访达/资源管理器读的那批标签（JFIF 密度、EXIF 282/283/296、
+Exif IFD 40962/40963、ColorSpace、ICC），因此两端结果一致。
 """
 
 from __future__ import annotations

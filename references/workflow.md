@@ -119,13 +119,6 @@ python3 scripts/verify_image.py result --dpi 300 --expect-size <宽>x<高>     #
 
 逐张确认：尺寸与原片一致、DPI 为设定值、色彩配置为嵌入 ICC 或 EXIF sRGB、JFIF/EXIF 容器存在、整图可完整解码。加 `--json` 可出结构化报告。
 
-macOS 想用与访达/预览同源的 ImageIO 再复核：
-
-```bash
-swiftc scripts/verify_image.swift -o /tmp/verify_image
-/tmp/verify_image result/A001.jpg
-```
-
 成品全部放在独立 `result/` 目录，不改动原图与模型输出。
 
 ## 提示词模板
@@ -153,7 +146,7 @@ swiftc scripts/verify_image.swift -o /tmp/verify_image
 
 - **悬空弯曲肢体**：抬起、弯曲的小腿，生成模型难以把护腿完整贴合弯曲弧度，多模型多轮后仍可能只覆盖外侧；保留最佳版本，向用户说明该限制，不无限重试。
 - **赛事印制品牌不要误删**：号码布右下角小标、底部横幅赞助条内的品牌 logo 属于赛事印制内容，保留；只清除横跨画面的广告横幅和平铺水印。
-- **`mdls` 不可靠**：沙箱内 Spotlight 索引只读时，新写文件 `mdls` 一律返回 null，不能作为文件好坏的依据；以 `verify_image.py`（或 macOS 的 `verify_image.swift`）校验结果为准。
+- **`mdls` 不可靠**：沙箱内 Spotlight 索引只读时，新写文件 `mdls` 一律返回 null，不能作为文件好坏的依据；以 `verify_image.py` 的校验结果为准。
 - **`file` 命令误读**：会把 EXIF 里分辨率标签的偏移量误显示成 xresolution/yresolution 数值，属正常现象，不代表 DPI 错误。
 - **Finder 缓存**：若重开简介后仍显示旧的空信息，先关闭简介窗口重新打开；必要时重启访达或注销重登，触发重新索引。
 - **Windows 变体信息**：资源管理器「详细信息 → 尺寸/水平分辨率/垂直分辨率」读的正是 EXIF 282/283/296 与 PixelXDimension/PixelYDimension，四项齐全才会显示；只写 JFIF 密度不足以填满这一栏。

@@ -35,7 +35,6 @@ python3 -m pip install --upgrade pillow
 - `scripts/postprocess.py` — 单张像素后处理（需要手动控制某一张时用）
 - `scripts/finalize_jpeg.py` — 容器/元数据收尾（批量或单张）
 - `scripts/verify_image.py` — 校验尺寸、DPI、色彩配置、整图可解码
-- `scripts/verify_image.swift` — 仅 macOS：用 ImageIO（Finder 同源）再复核一遍，可选
 - `scripts/finalize_jpeg.sh` — 仅 macOS：旧命令的兼容包装，内部仍调用 `finalize_jpeg.py`
 - `tests/smoke_test.py` — 自检：造测试图跑完整链路，两端都能运行
 
@@ -71,13 +70,6 @@ python3 -m pip install --upgrade pillow
    python scripts\verify_image.py result --dpi 300 --expect-size <宽>x<高>
    ```
 
-   macOS 想用与访达/预览同源的 ImageIO 再确认一次：
-
-   ```bash
-   swiftc scripts/verify_image.swift -o /tmp/verify_image
-   /tmp/verify_image result/A001.jpg
-   ```
-
 ## 命令速查
 
 | 目的 | Windows | macOS |
@@ -101,7 +93,7 @@ python3 -m pip install --upgrade pillow
 - **双侧同类护具必须双侧一致**：先从参照照（遮挡物上沿露出的边、配色、款式）确认，不能凭单张漏判成单侧佩戴。
 - **赛事印制内容不删**：号码布号码与赛事名、底部赛事横幅的全部字样及其赞助商标识、背景旗帜上的赛事字样，属于赛事印制，保留不动。
 - **悬空弯曲肢体还原受限**：抬起/弯曲的小腿，模型可能无法把护腿完整贴合弯曲弧度；保留最佳版本并如实告知用户，不无限重试。
-- **不要用 `mdls` 判断文件好坏**：Spotlight 索引只读时新写文件一律返回 null；以 `verify_image.py`（或 macOS 的 `verify_image.swift`）结果为准。
+- **不要用 `mdls` 判断文件好坏**：Spotlight 索引只读时新写文件一律返回 null；以 `verify_image.py` 的结果为准。
 - **Windows 控制台编码**：脚本已把输出降级为替代字符，不会因控制台不支持中文而崩溃；出现乱码时先 `chcp 65001` 或 `set PYTHONUTF8=1`。
 
 ## 已知限制

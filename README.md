@@ -56,7 +56,6 @@ python3 scripts/run_pipeline.py --input 模型输出 --original 原图 --output 
 | `scripts/finalize_jpeg.py` | 只重写容器/元数据 | `python scripts\finalize_jpeg.py result --dpi 300` | 同左 |
 | `scripts/verify_image.py` | 校验尺寸/DPI/色彩/解码 | `python scripts\verify_image.py result --dpi 300` | 同左 |
 | `scripts/jpegtool.py` | 核心库（被上面四个调用） | — | — |
-| `scripts/verify_image.swift` | 仅 macOS：ImageIO（访达同源）复核 | — | `swiftc scripts/verify_image.swift -o /tmp/verify_image && /tmp/verify_image result/A001.jpg` |
 | `scripts/finalize_jpeg.sh` | 仅 macOS：旧命令兼容包装 | — | `bash scripts/finalize_jpeg.sh result 300` |
 
 常用参数：`--dpi 300`、`--quality 92`、`--native pillow|sips`（`sips` 仅 macOS）、
