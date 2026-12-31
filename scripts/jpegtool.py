@@ -5,7 +5,7 @@
 - 像素：LANCZOS 缩回原片尺寸 + UnsharpMask 锐化
 - 容器：写出标准 JFIF(APP0) + EXIF(APP1) 的 JPEG，EXIF 内含像素尺寸、
   分辨率(DPI)、色彩空间(sRGB)，并嵌入 ICC
-- 收尾：macOS 上若存在系统 `sips`，可选走原生转码；其它平台走 Pillow
+- 收尾：macOS 上若存在系统 `sips`，可选走原生转码；其他平台走 Pillow
 - 校验：读回尺寸、DPI、色彩配置并完整解码，逐项报告
 
 依赖：Pillow（Windows: `pip install pillow`；macOS: `python3 -m pip install pillow`）
@@ -59,7 +59,7 @@ def python_cmd() -> str:
 
 
 def find_sips() -> str | None:
-    """仅 macOS 存在 `sips`；其它平台返回 None。"""
+    """仅 macOS 存在 `sips`；其他平台返回 None。"""
     if sys.platform != "darwin":
         return None
     return shutil.which("sips")
@@ -220,7 +220,7 @@ def finalize_sips_available() -> bool:
 
 
 def clean_dir(directory: str | os.PathLike) -> None:
-    """清掉 macOS 目录缓存文件；其它平台无副作用。"""
+    """清掉 macOS 目录缓存文件；其他平台无副作用。"""
     d = Path(directory)
     if not d.is_dir():
         return

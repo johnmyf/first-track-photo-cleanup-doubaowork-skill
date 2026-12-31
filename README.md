@@ -1,4 +1,4 @@
-# 第一赛道照片去水影变清晰
+# 第一赛道照片去水印变清晰
 
 同一跑者的多张赛事照片，常有横贯画面的广告横幅、斜向平铺的品牌水印、划痕纹路。
 这套脚本负责**生成之后的本地后处理**：把模型输出恢复成原片尺寸、锐化、写出标准
@@ -56,7 +56,6 @@ python3 scripts/run_pipeline.py --input 模型输出 --original 原图 --output 
 | `scripts/finalize_jpeg.py` | 只重写容器/元数据 | `python scripts\finalize_jpeg.py result --dpi 300` | 同左 |
 | `scripts/verify_image.py` | 校验尺寸/DPI/色彩/解码 | `python scripts\verify_image.py result --dpi 300` | 同左 |
 | `scripts/jpegtool.py` | 核心库（被上面四个调用） | — | — |
-| `scripts/finalize_jpeg.sh` | 仅 macOS：旧命令兼容包装 | — | `bash scripts/finalize_jpeg.sh result 300` |
 
 常用参数：`--dpi 300`、`--quality 92`、`--native pillow|sips`（`sips` 仅 macOS）、
 `--no-verify`、`--json`。
